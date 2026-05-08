@@ -7,10 +7,9 @@ import { statsData } from "@/lib/mock-data";
 
 const iconMap: Record<string, React.ElementType> = { Phone, Users, Building2, DollarSign };
 
-// ── Sparkline ────────────────────────────────────────────────────────────────
 function SparkLine({ data, color }: { data: number[]; color: string }) {
   const pathRef = useRef<SVGPolylineElement>(null);
-  const W = 96, H = 40;
+  const W = 88, H = 36;
   const max = Math.max(...data), min = Math.min(...data), range = max - min || 1;
   const step = W / (data.length - 1);
   const pts = data.map((v, i) => ({
@@ -27,15 +26,15 @@ function SparkLine({ data, color }: { data: number[]; color: string }) {
     const len = el.getTotalLength?.() ?? 200;
     gsap.fromTo(el,
       { strokeDasharray: len, strokeDashoffset: len },
-      { strokeDashoffset: 0, duration: 2.2, ease: "power2.out", delay: 1.0 }
+      { strokeDashoffset: 0, duration: 2.0, ease: "power2.out", delay: 1.0 }
     );
   }, []);
 
   return (
-    <svg width={W} height={H} style={{ overflow: "visible", display: "block" }}>
+    <svg width={W} height={H} style={{ overflow: "visible", display: "block", flexShrink: 0 }}>
       <defs>
         <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={color} stopOpacity={0.3} />
+          <stop offset="0%"   stopColor={color} stopOpacity={0.28} />
           <stop offset="100%" stopColor={color} stopOpacity={0} />
         </linearGradient>
       </defs>
@@ -60,16 +59,12 @@ function SparkLine({ data, color }: { data: number[]; color: string }) {
   );
 }
 
-// ── Animated Counter ─────────────────────────────────────────────────────────
 function Counter({ target, prefix = "", duration = 1.8 }: { target: number; prefix?: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const obj = { v: 0 };
     gsap.to(obj, {
-      v: target,
-      duration,
-      delay: 0.5,
-      ease: "power2.out",
+      v: target, duration, delay: 0.5, ease: "power2.out",
       onUpdate() {
         if (!ref.current) return;
         const v = obj.v;
@@ -82,7 +77,6 @@ function Counter({ target, prefix = "", duration = 1.8 }: { target: number; pref
   return <span ref={ref}>{prefix}0</span>;
 }
 
-// ── StatsCards ───────────────────────────────────────────────────────────────
 export default function StatsCards() {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -97,7 +91,7 @@ export default function StatsCards() {
   }, []);
 
   return (
-    <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
+    <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5" style={{ marginBottom: 24 }}>
       {statsData.map((stat, i) => {
         const Icon = iconMap[stat.icon];
         const isUp = stat.change >= 0;
@@ -109,57 +103,54 @@ export default function StatsCards() {
             style={{
               background: "var(--bg-card)",
               border: "1px solid var(--border)",
-              padding: "24px 24px 20px",
+              padding: "24px",
               cursor: "default",
             }}
             onMouseEnter={e => {
-              gsap.to(e.currentTarget, {
-                y: -6,
-                boxShadow: `0 16px 50px rgba(0,0,0,0.45), 0 0 0 1px ${stat.color}33`,
-                duration: 0.3,
-                ease: "power2.out",
-              });
-              gsap.to(e.currentTarget.querySelector(".si"), { scale: 1.15, rotation: 6, duration: 0.3, ease: "back.out(2)" });
+              gsap.to(e.currentTarget, { y: -6, boxShadow: `0 16px 48px rgba(0,0,0,0.45), 0 0 0 1px ${stat.color}33`, duration: 0.28 });
+              gsap.to(e.currentTarget.querySelector(".si"), { scale: 1.15, rotation: 6, duration: 0.28, ease: "back.out(2)" });
             }}
             onMouseLeave={e => {
               gsap.to(e.currentTarget, { y: 0, boxShadow: "none", duration: 0.35 });
               gsap.to(e.currentTarget.querySelector(".si"), { scale: 1, rotation: 0, duration: 0.35 });
             }}
           >
-            {/* Background glow */}
+            {/* Glow */}
             <div style={{
               position: "absolute", top: -30, right: -30,
-              width: 140, height: 140, borderRadius: "50%",
-              background: stat.color, opacity: 0.055, filter: "blur(28px)",
-              pointerEvents: "none",
+              width: 130, height: 130, borderRadius: "50%",
+              background: stat.color, opacity: 0.06, filter: "blur(28px)", pointerEvents: "none",
             }} />
             <div className="shimmer absolute inset-0 rounded-2xl" />
 
-            {/* Top */}
-            <div className="flex items-start justify-between mb-5 relative">
-              <div className="flex-1 min-w-0">
-                <p className="section-label mb-3">{stat.label}</p>
-                <div className="font-space font-bold" style={{ fontSize: 38, lineHeight: 1, color: "var(--text-primary)" }}>
-                  <Counter target={stat.value} prefix={stat.prefix || ""} duration={1.8 + i * 0.12} />
-                </div>
-              </div>
-              <div className="si flex items-center justify-center rounded-2xl flex-shrink-0" style={{
-                width: 52, height: 52,
-                background: `${stat.color}15`,
+            {/* Top row: label + icon */}
+            <div className="flex items-start justify-between relative" style={{ marginBottom: 12 }}>
+              <p className="section-label">{stat.label}</p>
+              <div className="si flex items-center justify-center rounded-xl flex-shrink-0" style={{
+                width: 44, height: 44,
+                background: `${stat.color}14`,
                 border: `1.5px solid ${stat.color}28`,
-                boxShadow: `0 0 18px ${stat.color}18`,
+                boxShadow: `0 0 16px ${stat.color}15`,
               }}>
-                {Icon && <Icon size={22} style={{ color: stat.color, filter: `drop-shadow(0 0 6px ${stat.color})` }} />}
+                {Icon && <Icon size={20} style={{ color: stat.color, filter: `drop-shadow(0 0 5px ${stat.color})` }} />}
               </div>
+            </div>
+
+            {/* Big number */}
+            <div className="font-space font-bold relative" style={{ fontSize: 36, lineHeight: 1, marginBottom: 16, color: "var(--text-primary)" }}>
+              <Counter target={stat.value} prefix={stat.prefix || ""} duration={1.8 + i * 0.12} />
             </div>
 
             {/* Divider */}
             <div style={{ height: 1, background: "var(--border)", marginBottom: 14 }} />
 
-            {/* Bottom */}
-            <div className="flex items-end justify-between relative gap-4">
+            {/* Bottom: trend + sparkline */}
+            <div className="flex items-end justify-between relative" style={{ gap: 12 }}>
               <div>
-                <div className="flex items-center gap-1.5 mb-0.5" style={{ color: isUp ? "#34d399" : "#f87171", fontSize: 13.5, fontWeight: 700 }}>
+                <div
+                  className="flex items-center"
+                  style={{ gap: 5, color: isUp ? "#34d399" : "#f87171", fontSize: 13, fontWeight: 700, marginBottom: 5 }}
+                >
                   {isUp ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
                   {isUp ? "+" : ""}{stat.change}%
                 </div>
@@ -171,7 +162,7 @@ export default function StatsCards() {
             {/* Bottom accent */}
             <div style={{
               position: "absolute", bottom: 0, left: 0, right: 0, height: 2,
-              background: `linear-gradient(90deg, transparent, ${stat.color}55, transparent)`,
+              background: `linear-gradient(90deg, transparent, ${stat.color}50, transparent)`,
             }} />
           </div>
         );

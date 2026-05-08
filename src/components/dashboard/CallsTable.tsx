@@ -248,29 +248,25 @@ export default function CallsTable() {
               {pagedCalls.map((call, i) => (
                 <tr key={call.id} className="table-row">
                   <td>
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-center" style={{ gap: 12 }}>
                       <div
                         style={{
-                          width: 30,
-                          height: 30,
+                          width: 38, height: 38,
                           borderRadius: "50%",
-                          background: `hsl(${(i * 67 + 180) % 360}, 60%, 45%)`,
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          fontSize: 10,
-                          fontWeight: 700,
-                          color: "#fff",
-                          flexShrink: 0,
+                          background: `hsl(${(i * 67 + 180) % 360}, 60%, 40%)`,
+                          display: "flex", alignItems: "center", justifyContent: "center",
+                          fontSize: 12, fontWeight: 700, color: "#fff", flexShrink: 0,
+                          border: `1.5px solid hsl(${(i * 67 + 180) % 360}, 60%, 55%)`,
+                          boxShadow: `0 0 10px hsl(${(i * 67 + 180) % 360}, 60%, 40%)30`,
                         }}
                       >
                         {call.caller.split(" ").map((n) => n[0]).join("")}
                       </div>
                       <div>
-                        <div style={{ fontWeight: 600, color: "var(--text-primary)", fontSize: 13 }}>
+                        <div style={{ fontWeight: 600, color: "var(--text-primary)", fontSize: 14, marginBottom: 4 }}>
                           {call.caller}
                         </div>
-                        <div style={{ fontSize: 11, color: "var(--text-muted)" }}>
+                        <div style={{ fontSize: 12, color: "var(--text-muted)", lineHeight: 1 }}>
                           {call.phone}
                         </div>
                       </div>
