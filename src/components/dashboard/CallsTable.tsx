@@ -105,8 +105,9 @@ export default function CallsTable() {
 
   if (sortCol && sortDir) {
     filteredCalls = [...filteredCalls].sort((a, b) => {
-      const aVal = (a as Record<string, unknown>)[sortCol] as string | number;
-      const bVal = (b as Record<string, unknown>)[sortCol] as string | number;
+      const key = sortCol as keyof typeof a;
+      const aVal = a[key] as string | number;
+      const bVal = b[key] as string | number;
       if (aVal < bVal) return sortDir === "asc" ? -1 : 1;
       if (aVal > bVal) return sortDir === "asc" ? 1 : -1;
       return 0;

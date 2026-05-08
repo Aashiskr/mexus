@@ -306,7 +306,7 @@ export default function Sidebar({ collapsed, onToggle }: SidebarProps) {
             ref={(el) => { labelsRef.current[navItems.length + bottomItems.length + 1] = el; }}
             className="min-w-0 flex-1"
           >
-            <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-primary)", truncate: true }}>Anubhav</div>
+            <div className="truncate" style={{ fontSize: 14, fontWeight: 700, color: "var(--text-primary)" }}>Anubhav</div>
             <div style={{ fontSize: 11, color: "var(--accent-cyan)", fontWeight: 600 }}>Founder · Admin</div>
           </div>
           <button
