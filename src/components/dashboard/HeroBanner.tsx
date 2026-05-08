@@ -116,19 +116,16 @@ export default function HeroBanner() {
           </div>
 
           {/* Greeting */}
-          <div style={{ overflow: "hidden", marginBottom: 8 }}>
-            <h1 className="font-space" style={{ fontSize: 36, fontWeight: 800, lineHeight: 1.1 }}>
-              {`${greeting}, Anubhav ${emoji}`.split(" ").map((word, i) => (
-                <span key={i} className="hero-word inline-block" style={{
-                  background: i < 2 ? undefined : "linear-gradient(135deg, #00d4ff, #a78bfa)",
-                  WebkitBackgroundClip: i < 2 ? undefined : "text",
-                  WebkitTextFillColor: i < 2 ? "var(--text-primary)" : "transparent",
-                  backgroundClip: i < 2 ? undefined : "text",
-                  marginRight: 8,
-                }}>
-                  {word}
-                </span>
-              ))}
+          <div className="hero-word" style={{ marginBottom: 8 }}>
+            <h1 className="font-space" style={{ fontSize: 34, fontWeight: 800, lineHeight: 1.15 }}>
+              <span style={{ color: "var(--text-primary)" }}>{greeting}, </span>
+              <span style={{
+                background: "linear-gradient(135deg, #00d4ff, #a78bfa)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+              }}>Anubhav</span>
+              <span style={{ marginLeft: 8 }}>{emoji}</span>
             </h1>
           </div>
 

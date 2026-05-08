@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { gsap } from "gsap";
 import {
   Phone,
@@ -73,17 +73,17 @@ export default function CallsTable() {
   }, []);
 
   // Animate rows when tab changes or filter changes
-  const animateRows = () => {
+  const animateRows = useCallback(() => {
     gsap.fromTo(
       ".table-row",
       { opacity: 0, y: 10 },
       { opacity: 1, y: 0, duration: 0.3, stagger: 0.04, ease: "power2.out" }
     );
-  };
+  }, []);
 
   useEffect(() => {
     animateRows();
-  }, [tab, search, page]);
+  }, [tab, search, page, animateRows]);
 
   const handleSort = (col: string) => {
     if (sortCol === col) {
